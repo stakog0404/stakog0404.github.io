@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Job Search</h1>
+        <p>Search jobs from Berlin Startup Jobs, We Work Remotely, and Web3 Career.</p>
+
+        <form action="{{ url_for('go') }}" method="get" class="search-form">
+            <input type="text" name="term" list="terms" placeholder="python, javascript, java">
+            <datalist id="terms">
+                {% for term in terms %}
+                <option value="{{ term }}">
+                    {% endfor %}
+            </datalist>
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="term-links">
+            {% for term in terms %}
+            <a href="{{ url_for('results', term=term) }}">{{ term }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ term }} jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Results for "{{ term }}"</h1>
+        <p><a href="{{ url_for('home') }}">Back to home</a></p>
+
+        <section>
+            <h2>Berlin Startup Jobs</h2>
+            {% if berlin_jobs %}
+            {% for job in berlin_jobs %}
+            <div class="job-card">
+                <h3><a href="{{ job.url }}" target="_blank">{{ job.title }}</a></h3>
+                <p class="company">{{ job.company }}</p>
+                <p>{{ job.description }}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No results found.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>We Work Remotely</h2>
+            {% if wwr_jobs %}
+            {% for job in wwr_jobs %}
+            <div class="job-card">
+                <h3><a href="{{ job.url }}" target="_blank">{{ job.title }}</a></h3>
+                <p class="company">{{ job.company }}</p>
+                <p>{{ job.description }}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No results found.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>Web3 Career</h2>
+            {% if web3_jobs %}
+            {% for job in web3_jobs %}
+            <div class="job-card">
+                <h3><a href="{{ job.url }}" target="_blank">{{ job.title }}</a></h3>
+                <p class="company">{{ job.company }}</p>
+                <p>{{ job.description }}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No results found.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
